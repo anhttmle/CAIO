@@ -1,4 +1,4 @@
-# 1. RL Reminder
+# 1. RL Revise
 
 <img width="1536" height="1024" alt="image" src="https://github.com/user-attachments/assets/bf092a2b-2993-4ea0-b293-0b5e95e419cd" />
 
