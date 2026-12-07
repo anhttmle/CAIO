@@ -107,7 +107,7 @@ KG cung cấp một giải pháp tiềm ẩn cho vấn đề mở rộng quy mô
 
 Trong một KG, các khái niệm đặc thù của lĩnh vực và mối quan hệ giữa chúng được biểu diễn dưới dạng các bộ ba tiên đề:
 
-\\[ (head,\ relation,\ tail) \\]
+\$$ (head,\ relation,\ tail) \$$
 
 Ý tưởng cốt lõi của chúng tôi là: bằng cách so sánh quá trình suy luận và các khẳng định của mô hình trong quá trình hậu huấn luyện với những bộ ba có liên quan và chuỗi sự kiện tiên đề cần thiết để giải quyết bài toán, chúng ta có thể biến mức độ khớp hoặc không khớp thành một tín hiệu phần thưởng chất lượng cao.
 
@@ -117,7 +117,7 @@ Phương pháp này có thể mở rộng dễ dàng mà không cần giám sát
 
 Trong bài báo này, chúng tôi hiện thực hóa ý tưởng trên thông qua quy trình hậu huấn luyện:
 
-\\[ \text{Base Model} \rightarrow \text{SFT (LoRA)} \rightarrow \text{RL (GRPO)} \\]
+\$$ \text{Base Model} \rightarrow \text{SFT (LoRA)} \rightarrow \text{RL (GRPO)} \$$
 
 Quy trình sử dụng một KG có cơ sở để tạo ra tín hiệu phần thưởng mới, nhằm thúc đẩy khả năng suy luận tổ hợp.
 
@@ -218,7 +218,7 @@ Mỗi câu trả lời \\(y\\) bao gồm:
 
 Mỗi nhiệm vụ huấn luyện \\(q\\) được gắn với một đáp án chuẩn \\(a^\*\\) và một đường đi chuẩn trong KG:
 
-\\[ P = (h_i,r_i,t_i)\_{i=1}^{L} \\]
+\$$ P = (h_i,r_i,t_i)\_{i=1}^{L} \$$
 
 (Tham khảo Mục 4.1.)
 
@@ -226,7 +226,7 @@ Một hàm phần thưởng tổng hợp dạng vô hướng \\(R(y)\\), đượ
 
 Mục tiêu của RL là tối đa hóa phần thưởng kỳ vọng theo phân phối của các câu hỏi:
 
-\\[ J(\theta)= \mathbb{E}\_{q\sim D} \mathbb{E}\_{y\sim\pi\_\theta(\cdot|q)} [R(y)] \\]
+\$$ J(\theta)= \mathbb{E}\_{q\sim D} \mathbb{E}\_{y\sim\pi\_\theta(\cdot|q)} [R(y)] \$$
 
 Mặc dù câu trả lời \\(y\\) được tạo ra từng token một, chúng tôi xem toàn bộ phần hoàn thành câu trả lời là một quỹ đạo duy nhất (*trajectory*) khi gán phần thưởng, phù hợp với thực tiễn phổ biến trong hậu huấn luyện LLM.
 
@@ -238,7 +238,7 @@ Chi tiết về cấu hình siêu tham số cho các giai đoạn SFT và RL đ�
 
 Quy trình huấn luyện của chúng tôi tuân theo khung phổ biến:
 
-\\[ \text{Base Model} \rightarrow \text{SFT} \rightarrow \text{RL} \\]
+\$$ \text{Base Model} \rightarrow \text{SFT} \rightarrow \text{RL} \$$
 
 Trước tiên, giai đoạn SFT khởi tạo chính sách — tức LLM nền — để tạo ra các chuỗi suy luận chất lượng cao được neo vào KG.
 
@@ -261,11 +261,11 @@ Chúng tôi hiện thực hóa khung phương pháp trên một KG y sinh tiêu 
 
 Mỗi sự kiện được biểu diễn dưới dạng bộ ba:
 
-\\[ (head,\ relation,\ tail) \\]
+\$$ (head,\ relation,\ tail) \$$
 
 Các đường đi nhiều bước:
 
-\\[ P=(h_i,r_i,t_i)\_{i=1}^{L} \\]
+\$$ P=(h_i,r_i,t_i)\_{i=1}^{L} \$$
 
 đóng vai trò là những thành phần tiên đề để kết hợp tri thức. Chúng được sử dụng nhằm:
 
@@ -300,7 +300,7 @@ Vì vậy, chúng tôi sử dụng quy trình tạo và tuyển chọn dữ li�
 
 Các khái niệm y khoa có cấu trúc, chẳng hạn bệnh lý, thuốc, dấu hiệu và cơ chế, được biểu diễn trong KG dưới dạng các bộ ba:
 
-\\[ (head,\ relation,\ tail) \\]
+\$$ (head,\ relation,\ tail) \$$
 
 Cách biểu diễn này cho phép tạo câu hỏi trực tiếp từ những đường đi trong KG có thể kiểm chứng và có cơ sở rõ ràng.
 
@@ -328,7 +328,7 @@ Hình minh họa quy trình gồm hai giai đoạn chính:
 
 Quy trình huấn luyện gồm ba bước:
 
-\\[ \text{Base Model} \rightarrow \text{SFT (LoRA)} \rightarrow \text{RL (GRPO)} \\]
+\$$ \text{Base Model} \rightarrow \text{SFT (LoRA)} \rightarrow \text{RL (GRPO)} \$$
 
 SFT giúp mô hình được neo vào tri thức chuyên ngành. Sau đó, tín hiệu phần thưởng suy ra từ đường đi trong KG ở giai đoạn RL cung cấp hình thức giám sát quá trình cần thiết cho suy luận tổ hợp.
 
@@ -347,7 +347,7 @@ Phân tích chi tiết hơn về mức độ trùng lặp giữa tập huấn lu
 
 Quy trình huấn luyện gồm ba giai đoạn:
 
-\\[ \text{Base Model} \rightarrow \text{SFT (LoRA)} \rightarrow \text{RL (GRPO)} \\]
+\$$ \text{Base Model} \rightarrow \text{SFT (LoRA)} \rightarrow \text{RL (GRPO)} \$$
 
 Thiết kế này phản ánh giả thuyết trung tâm của chúng tôi: khả năng suy luận tổ hợp hình thành một cách đáng tin cậy nhất khi mô hình trước tiên được neo vào các chuỗi suy luận phong phú thông qua học có giám sát, sau đó được tinh chỉnh bằng các phần thưởng có khả năng mở rộng và căn chỉnh theo quá trình, được suy ra từ các đường đi trong KG.
 
@@ -421,29 +421,29 @@ Giả sử mô hình tạo ra câu trả lời \\(y\\) cho câu hỏi \\(q\\), b
 
 Với mỗi nhiệm vụ QA, chúng ta có đáp án chuẩn \\(a^\*\\) và đường đi chuẩn trong KG:
 
-\\[ P=(h_i,r_i,t_i)\_{i=1}^{L} \\]
+\$$ P=(h_i,r_i,t_i)\_{i=1}^{L} \$$
 
 Trong đó \\(L\\) là độ dài của đường đi.
 
 Tổng phần thưởng được xác định bằng tổng của hai thành phần:
 
-\\[ \boxed{ R\_{total}(y) = R\_{bin}(\hat{a},a^\*) + R\_{path}(r,P) } \\]
+\$$ \boxed{ R\_{total}(y) = R\_{bin}(\hat{a},a^\*) + R\_{path}(r,P) } \$$
 
 #### **Phần thưởng độ chính xác nhị phân (Binary Correctness Reward)**
 
 Thành phần này cung cấp tín hiệu giám sát tối thiểu nhưng cần thiết đối với đáp án cuối cùng.
 
-\\[ R\_{bin}(\hat{a},a^\*)= \begin{cases} \alpha, & \text{nếu } \hat{a}=a^\*\\\ -\beta, & \text{trong trường hợp ngược lại} \end{cases} \\]
+\$$ R\_{bin}(\hat{a},a^\*)= \begin{cases} \alpha, & \text{nếu } \hat{a}=a^\*\\\ -\beta, & \text{trong trường hợp ngược lại} \end{cases} \$$
 
 Trong đó:
 
-\\[ \alpha,\beta>0,\quad \beta>\alpha \\]
+\$$ \alpha,\beta>0,\quad \beta>\alpha \$$
 
 Thiết kế bất đối xứng này giúp bảo đảm quá trình học ổn định bằng cách khuyến khích mô hình khám phá các con đường thay thế có thể dẫn đến đáp án đúng.
 
 Chúng tôi sử dụng:
 
-\\[ \alpha=0.1,\qquad \beta=1 \\]
+\$$ \alpha=0.1,\qquad \beta=1 \$$
 
 theo các khảo sát của Zhu và cộng sự (2025).
 
@@ -453,17 +453,17 @@ theo các khảo sát của Zhu và cộng sự (2025).
 
 Trước tiên, chúng tôi tách token và chuẩn hóa chuỗi suy luận \\(r\\) để trích xuất một tập các token dạng văn bản:
 
-\\[ T(r) \\]
+\$$ T(r) \$$
 
 Tiếp theo, chúng tôi tạo tập token tương ứng từ đường đi chuẩn \\(P\\):
 
-\\[ T(P) \\]
+\$$ T(P) \$$
 
 Tập này đại diện cho các thực thể xuất hiện trong đường đi \\(P\\).
 
 Tín hiệu cốt lõi là **độ bao phủ đường đi** (*path coverage*):
 
-\\[ \boxed{ coverage(r,P) = \frac{|T(r)\cap T(P)|}{|T(P)|} } \\]
+\$$ \boxed{ coverage(r,P) = \frac{|T(r)\cap T(P)|}{|T(P)|} } \$$
 
 Chúng tôi bổ sung một ràng buộc số lượng khớp tối thiểu (*minimum-hit constraint*), yêu cầu chuỗi suy luận phải căn chỉnh với ít nhất hai thực thể khác nhau trong đường đi.
 
@@ -473,13 +473,13 @@ Ngoài ra, chúng tôi áp dụng một hình phạt lặp lại (*repetition pe
 
 Phần thưởng cuối cùng được định nghĩa như sau:
 
-\\[ R\_{path}(r,P) = \min\left( \gamma_1\cdot coverage(r,P) + \gamma_2\cdot I\left(|T(r)\cap T(P)|\geq 2\right), R\_{max} \right) \\]
+\$$ R\_{path}(r,P) = \min\left( \gamma_1\cdot coverage(r,P) + \gamma_2\cdot I\left(|T(r)\cap T(P)|\geq 2\right), R\_{max} \right) \$$
 
 Sau đó, giá trị này được nhân với hệ số phạt lặp lại \\(\phi\_{rep}\\) và giới hạn ở một giá trị tối đa cố định.
 
 Các tham số được sử dụng là:
 
-\\[ \gamma_1=1.2,\qquad \gamma_2=0.3,\qquad R\_{max}=1.5 \\]
+\$$ \gamma_1=1.2,\qquad \gamma_2=0.3,\qquad R\_{max}=1.5 \$$
 
 Tổng phần thưởng \\(R\_{total}\\) có tính chất giám sát ở cấp độ quá trình, được neo vào tri thức và hỗ trợ suy luận tổ hợp.
 
@@ -674,7 +674,7 @@ Cuối cùng, chúng tôi so sánh mô hình của mình với QwQ-Med-3 do Dedh
 
 Để bảo đảm tính công bằng trong so sánh, chúng tôi sử dụng chỉ số bỏ phiếu đa số (*majority voting*) với:
 
-\\[ n=16 \\]
+\$$ n=16 \$$
 
 Chỉ số tổng hợp này tương ứng với phương pháp được sử dụng trong nghiên cứu của họ (xem Bảng 2).
 
