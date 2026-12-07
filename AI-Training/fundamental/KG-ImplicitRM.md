@@ -209,26 +209,26 @@ Ngoài ra, khác với Gunjal và cộng sự (2025), vốn sử dụng các b�
 
 #### **3.1. Ký hiệu và RL cho mô hình ngôn ngữ**
 
-Chúng tôi xem một LLM là một chính sách ngẫu nhiên \\(\pi\_\theta\\), ánh xạ một truy vấn \\(q\\) — trong bài toán này là câu hỏi trắc nghiệm nhiều lựa chọn (*multiple-choice question – MCQ*) — thành một phân phối xác suất trên các câu trả lời có thể có \\(y\\).
+Chúng tôi xem một LLM là một chính sách ngẫu nhiên \$\pi\_\theta\$, ánh xạ một truy vấn \$q\$ — trong bài toán này là câu hỏi trắc nghiệm nhiều lựa chọn (*multiple-choice question – MCQ*) — thành một phân phối xác suất trên các câu trả lời có thể có \$y\$.
 
-Mỗi câu trả lời \\(y\\) bao gồm:
+Mỗi câu trả lời \$y\$ bao gồm:
 
-- Một chuỗi suy luận \\(r\\) (*reasoning trace*, hay *chain-of-thought*).
-- Một đáp án cuối cùng \\(\hat{a}\\), thuộc các lựa chọn A–D.
+- Một chuỗi suy luận \$r\$ (*reasoning trace*, hay *chain-of-thought*).
+- Một đáp án cuối cùng \$\hat{a}\$, thuộc các lựa chọn A–D.
 
-Mỗi nhiệm vụ huấn luyện \\(q\\) được gắn với một đáp án chuẩn \\(a^\*\\) và một đường đi chuẩn trong KG:
+Mỗi nhiệm vụ huấn luyện \$q\$ được gắn với một đáp án chuẩn \$a^\*\$ và một đường đi chuẩn trong KG:
 
 \$$ P = (h_i,r_i,t_i)\_{i=1}^{L} \$$
 
 (Tham khảo Mục 4.1.)
 
-Một hàm phần thưởng tổng hợp dạng vô hướng \\(R(y)\\), được suy ra từ KG, được sử dụng để chấm điểm câu trả lời do mô hình tạo ra.
+Một hàm phần thưởng tổng hợp dạng vô hướng \$R(y)\$, được suy ra từ KG, được sử dụng để chấm điểm câu trả lời do mô hình tạo ra.
 
 Mục tiêu của RL là tối đa hóa phần thưởng kỳ vọng theo phân phối của các câu hỏi:
 
 \$$ J(\theta)= \mathbb{E}\_{q\sim D} \mathbb{E}\_{y\sim\pi\_\theta(\cdot|q)} [R(y)] \$$
 
-Mặc dù câu trả lời \\(y\\) được tạo ra từng token một, chúng tôi xem toàn bộ phần hoàn thành câu trả lời là một quỹ đạo duy nhất (*trajectory*) khi gán phần thưởng, phù hợp với thực tiễn phổ biến trong hậu huấn luyện LLM.
+Mặc dù câu trả lời \$y\$ được tạo ra từng token một, chúng tôi xem toàn bộ phần hoàn thành câu trả lời là một quỹ đạo duy nhất (*trajectory*) khi gán phần thưởng, phù hợp với thực tiễn phổ biến trong hậu huấn luyện LLM.
 
 Các cập nhật chính sách được thực hiện bằng GRPO — một thuật toán tối ưu hóa tương tự Proximal Policy Optimization (PPO), nhưng loại bỏ mạng phê bình (*critic*) và ước lượng lợi thế (*advantage*) ở cấp nhóm thông qua chuẩn hóa.
 
@@ -304,14 +304,14 @@ Các khái niệm y khoa có cấu trúc, chẳng hạn bệnh lý, thuốc, d�
 
 Cách biểu diễn này cho phép tạo câu hỏi trực tiếp từ những đường đi trong KG có thể kiểm chứng và có cơ sở rõ ràng.
 
-Các câu hỏi được tạo bằng ngôn ngữ tự nhiên dưới định dạng trắc nghiệm nhiều lựa chọn (MCQ), thông qua một LLM ở phía backend. Quá trình này thực hiện bằng cách duyệt các đường đi có độ dài \\(n\\) trong KG, trong đó \\(n\\) biểu thị số *hop* cần thiết để liên kết một nút bắt đầu với một nút đích.
+Các câu hỏi được tạo bằng ngôn ngữ tự nhiên dưới định dạng trắc nghiệm nhiều lựa chọn (MCQ), thông qua một LLM ở phía backend. Quá trình này thực hiện bằng cách duyệt các đường đi có độ dài \$n\$ trong KG, trong đó \$n\$ biểu thị số *hop* cần thiết để liên kết một nút bắt đầu với một nút đích.
 
 Điều này cho phép kiểm soát chính xác độ phức tạp tổ hợp của từng truy vấn.
 
 Ngoài ra, mỗi câu hỏi được ghép với:
 
 - Một chuỗi suy luận chi tiết.
-- Một đường đi chuẩn trong KG, bao gồm một chuỗi các bộ ba \\((head, relation, tail)\\) tạo thành một chuỗi logic có thể kiểm chứng.
+- Một đường đi chuẩn trong KG, bao gồm một chuỗi các bộ ba \$(head, relation, tail)\$ tạo thành một chuỗi logic có thể kiểm chứng.
 
 Quy trình này giúp phân tầng câu hỏi theo độ dài đường đi (*hop length*), độ khó và danh mục ICD-10. Đồng thời, nó áp dụng sự tách biệt nghiêm ngặt giữa tập huấn luyện và tập kiểm thử ở cả cấp độ đường đi lẫn thực thể, nhằm tránh rò rỉ dữ liệu.
 
@@ -392,38 +392,38 @@ Một mục tiêu trung tâm, đồng thời là đóng góp mới của nghiên
 
 **Bốn tín hiệu phần thưởng được khảo sát:**
 
-- **Độ chính xác nhị phân —&#x20;**\\(R\_{bin}\\)**:** Tín hiệu dựa trên kết quả, thưởng cho đáp án cuối cùng.
-- **Độ tương đồng —&#x20;**\\(R\_{sim}\\)**:** Phần thưởng dựa trên chưng cất tri thức, đo độ tương đồng Jaccard giữa đầu ra của mô hình và chuỗi suy luận của chuyên gia. Chuỗi tham chiếu này được tạo bởi Gemini 2.5 Pro trong quá trình tuyển chọn dữ liệu.
-- **Chất lượng suy nghĩ —&#x20;**\\(R\_{think}\\)**:** Phần thưởng được thiết kế để đánh giá chất lượng suy nghĩ và độ dài của nội dung được tạo ra.
-- **Căn chỉnh theo đường đi —&#x20;**\\(R\_{path}\\)**:** Một phần thưởng mới, chấm điểm mô hình dựa trên mức độ bao phủ các bộ ba trong KG chuẩn bởi câu trả lời của mô hình.
+- **Độ chính xác nhị phân —&#x20;**\$R\_{bin}\$**:** Tín hiệu dựa trên kết quả, thưởng cho đáp án cuối cùng.
+- **Độ tương đồng —&#x20;**\$R\_{sim}\$**:** Phần thưởng dựa trên chưng cất tri thức, đo độ tương đồng Jaccard giữa đầu ra của mô hình và chuỗi suy luận của chuyên gia. Chuỗi tham chiếu này được tạo bởi Gemini 2.5 Pro trong quá trình tuyển chọn dữ liệu.
+- **Chất lượng suy nghĩ —&#x20;**\$R\_{think}\$**:** Phần thưởng được thiết kế để đánh giá chất lượng suy nghĩ và độ dài của nội dung được tạo ra.
+- **Căn chỉnh theo đường đi —&#x20;**\$R\_{path}\$**:** Một phần thưởng mới, chấm điểm mô hình dựa trên mức độ bao phủ các bộ ba trong KG chuẩn bởi câu trả lời của mô hình.
 
-Chúng tôi tiến hành khảo sát có hệ thống bằng cách đánh giá các tổ hợp phần thưởng khác nhau, luôn bao gồm \\(R\_{bin}\\) — tín hiệu tối thiểu, nhận giá trị +1 nếu đúng và 0 nếu sai.
+Chúng tôi tiến hành khảo sát có hệ thống bằng cách đánh giá các tổ hợp phần thưởng khác nhau, luôn bao gồm \$R\_{bin}\$ — tín hiệu tối thiểu, nhận giá trị +1 nếu đúng và 0 nếu sai.
 
 Qua thực nghiệm, chúng tôi nhận thấy:
 
-- \\(R\_{think}\\) thường thiếu ổn định và dẫn đến hiện tượng *reward hacking*, tạo ra các chuỗi suy luận không hiệu quả.
-- \\(R\_{sim}\\) cũng không tối ưu. Điều này gợi ý rằng phần thưởng dựa trên chưng cất có thể khiến mô hình tối ưu hóa quá mức việc bắt chước hình thức diễn đạt, thay vì thực sự kết hợp logic.
+- \$R\_{think}\$ thường thiếu ổn định và dẫn đến hiện tượng *reward hacking*, tạo ra các chuỗi suy luận không hiệu quả.
+- \$R\_{sim}\$ cũng không tối ưu. Điều này gợi ý rằng phần thưởng dựa trên chưng cất có thể khiến mô hình tối ưu hóa quá mức việc bắt chước hình thức diễn đạt, thay vì thực sự kết hợp logic.
 
 Các phát hiện nhấn mạnh sức mạnh của sự đơn giản: **kết hợp căn chỉnh theo đường đi và độ chính xác nhị phân tạo ra tín hiệu mạnh nhất cho khả năng suy luận tổ hợp**.
 
-Trong khi \\(R\_{bin}\\) tối ưu hóa tính chính xác của kết quả, \\(R\_{path}\\) thưởng cho mô hình khi xác định và áp dụng các sự kiện tiên đề — tức các bộ ba — cần thiết để kết hợp tri thức và tạo ra lời giải đúng.
+Trong khi \$R\_{bin}\$ tối ưu hóa tính chính xác của kết quả, \$R\_{path}\$ thưởng cho mô hình khi xác định và áp dụng các sự kiện tiên đề — tức các bộ ba — cần thiết để kết hợp tri thức và tạo ra lời giải đúng.
 
-Để tăng cường hơn nữa tín hiệu đánh giá kết quả, chúng tôi thay thế \\(R\_{bin}\\) đơn giản bằng kỹ thuật tăng cường lấy mẫu âm (*negative sampling reinforcement*) theo Zhu và cộng sự (2025). Kỹ thuật này phạt các kết quả được tạo ra không chính xác bằng cách tăng trọng số của phần thưởng âm, qua đó khuyến khích mô hình khám phá những quỹ đạo khác có khả năng dẫn đến đáp án đúng.
+Để tăng cường hơn nữa tín hiệu đánh giá kết quả, chúng tôi thay thế \$R\_{bin}\$ đơn giản bằng kỹ thuật tăng cường lấy mẫu âm (*negative sampling reinforcement*) theo Zhu và cộng sự (2025). Kỹ thuật này phạt các kết quả được tạo ra không chính xác bằng cách tăng trọng số của phần thưởng âm, qua đó khuyến khích mô hình khám phá những quỹ đạo khác có khả năng dẫn đến đáp án đúng.
 
 ### **4.4. Công thức phần thưởng có neo vào KG (KG-Grounded Reward Formulation)**
 
 Để cung cấp tín hiệu phần thưởng vững chắc, hỗ trợ khả năng kết hợp tri thức, chúng tôi phát triển một hàm phần thưởng tổng hợp cân bằng giữa độ chính xác của kết quả và mức độ căn chỉnh ở cấp độ đường đi, được neo vào KG.
 
-Giả sử mô hình tạo ra câu trả lời \\(y\\) cho câu hỏi \\(q\\), bao gồm:
+Giả sử mô hình tạo ra câu trả lời \$y\$ cho câu hỏi \$q\$, bao gồm:
 
-- Chuỗi suy luận \\(r\\).
-- Đáp án cuối cùng \\(\hat{a}\\).
+- Chuỗi suy luận \$r\$.
+- Đáp án cuối cùng \$\hat{a}\$.
 
-Với mỗi nhiệm vụ QA, chúng ta có đáp án chuẩn \\(a^\*\\) và đường đi chuẩn trong KG:
+Với mỗi nhiệm vụ QA, chúng ta có đáp án chuẩn \$a^\*\$ và đường đi chuẩn trong KG:
 
 \$$ P=(h_i,r_i,t_i)\_{i=1}^{L} \$$
 
-Trong đó \\(L\\) là độ dài của đường đi.
+Trong đó \$L\$ là độ dài của đường đi.
 
 Tổng phần thưởng được xác định bằng tổng của hai thành phần:
 
@@ -449,17 +449,17 @@ theo các khảo sát của Zhu và cộng sự (2025).
 
 #### **Phần thưởng căn chỉnh đường đi (Path Alignment Reward — có neo vào KG)**
 
-Đổi mới kỹ thuật chính của chúng tôi là \\(R\_{path}\\). Thành phần này cung cấp hình thức giám sát quá trình tự động và có khả năng mở rộng, bằng cách đánh giá xem chuỗi suy luận của mô hình có căn chỉnh với đường đi chuẩn trong KG hay không trong quá trình hậu huấn luyện RL.
+Đổi mới kỹ thuật chính của chúng tôi là \$R\_{path}\$. Thành phần này cung cấp hình thức giám sát quá trình tự động và có khả năng mở rộng, bằng cách đánh giá xem chuỗi suy luận của mô hình có căn chỉnh với đường đi chuẩn trong KG hay không trong quá trình hậu huấn luyện RL.
 
-Trước tiên, chúng tôi tách token và chuẩn hóa chuỗi suy luận \\(r\\) để trích xuất một tập các token dạng văn bản:
+Trước tiên, chúng tôi tách token và chuẩn hóa chuỗi suy luận \$r\$ để trích xuất một tập các token dạng văn bản:
 
 \$$ T(r) \$$
 
-Tiếp theo, chúng tôi tạo tập token tương ứng từ đường đi chuẩn \\(P\\):
+Tiếp theo, chúng tôi tạo tập token tương ứng từ đường đi chuẩn \$P\$:
 
 \$$ T(P) \$$
 
-Tập này đại diện cho các thực thể xuất hiện trong đường đi \\(P\\).
+Tập này đại diện cho các thực thể xuất hiện trong đường đi \$P\$.
 
 Tín hiệu cốt lõi là **độ bao phủ đường đi** (*path coverage*):
 
@@ -475,19 +475,19 @@ Phần thưởng cuối cùng được định nghĩa như sau:
 
 \$$ R\_{path}(r,P) = \min\left( \gamma_1\cdot coverage(r,P) + \gamma_2\cdot I\left(|T(r)\cap T(P)|\geq 2\right), R\_{max} \right) \$$
 
-Sau đó, giá trị này được nhân với hệ số phạt lặp lại \\(\phi\_{rep}\\) và giới hạn ở một giá trị tối đa cố định.
+Sau đó, giá trị này được nhân với hệ số phạt lặp lại \$\phi\_{rep}\$ và giới hạn ở một giá trị tối đa cố định.
 
 Các tham số được sử dụng là:
 
 \$$ \gamma_1=1.2,\qquad \gamma_2=0.3,\qquad R\_{max}=1.5 \$$
 
-Tổng phần thưởng \\(R\_{total}\\) có tính chất giám sát ở cấp độ quá trình, được neo vào tri thức và hỗ trợ suy luận tổ hợp.
+Tổng phần thưởng \$R\_{total}\$ có tính chất giám sát ở cấp độ quá trình, được neo vào tri thức và hỗ trợ suy luận tổ hợp.
 
 Nó có thể mở rộng dễ dàng và được kiểm chứng thuận tiện nhờ nền tảng tri thức trong KG.
 
 Hơn nữa, khác với phương pháp chưng cất dựa trên độ tương đồng hoặc phần thưởng dựa trên tiêu chí do AI tạo ra, việc căn chỉnh ở đây được chấm điểm dựa trên cấu trúc tri thức thực sự của lĩnh vực, thay vì sự bắt chước về phong cách diễn đạt.
 
-Công thức chính thức của \\(R\_{sim}\\) và \\(R\_{think}\\) được trình bày trong Phụ lục C.
+Công thức chính thức của \$R\_{sim}\$ và \$R\_{think}\$ được trình bày trong Phụ lục C.
 
 ## **Trang 7 — Mở rộng quy mô và kết quả thực nghiệm**
 
@@ -551,7 +551,7 @@ Bằng cách thưởng cho những khẳng định của mô hình căn chỉnh 
 
 Đây là một dấu hiệu đặc trưng của việc học tổ hợp thực sự.
 
-Tín hiệu phần thưởng suy ra từ KG (\\(R\_{path}\\)) giúp mô hình phân rã quá trình suy luận có chiều sâu thành những bước có thể kiểm chứng, sau đó kết hợp chúng để thực hiện suy luận vượt ra ngoài mức độ phức tạp đã xuất hiện trong quá trình huấn luyện.
+Tín hiệu phần thưởng suy ra từ KG (\$R\_{path}\$) giúp mô hình phân rã quá trình suy luận có chiều sâu thành những bước có thể kiểm chứng, sau đó kết hợp chúng để thực hiện suy luận vượt ra ngoài mức độ phức tạp đã xuất hiện trong quá trình huấn luyện.
 
 ## **Trang 8 — Độ vững chắc theo độ khó và phân tích ICD-10**
 
