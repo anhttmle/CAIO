@@ -37,3 +37,7 @@ $$
 - Base on environment
   - Model-Based
   - Model-Free   
+
+# 2. RL in LLM
+
+# 3. KGs are Implicit Reward Models: Path-Derived Signals Enable Compositional Reasoning
