@@ -1,7 +1,7 @@
 # NuiTruc Voice AI Platform – Hướng dẫn sử dụng
 
 **Phiên bản tài liệu:** 1.0  
-**Phiên bản sản phẩm:** Môi trường phát triển (`app.voicebot.nuitruc.ai`); cổng không hiển thị số phiên bản  
+**Phiên bản sản phẩm:** Môi trường phát triển ([`app.voicebot.nuitruc.ai`](app.voicebot.nuitruc.ai)); cổng không hiển thị số phiên bản  
 **Cập nhật lần cuối:** 23/11/2026  
 **Đối tượng:** Quản trị viên cơ sở (Tenant Admin) / Nhân viên cơ sở (Tenant User)  
 **Chủ sở hữu tài liệu:** [Nhóm Sản phẩm / Chăm sóc khách hàng]  
