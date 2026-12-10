@@ -1,7 +1,7 @@
 # NuiTruc Voice AI Platform – Hướng dẫn sử dụng
 
 **Phiên bản tài liệu:** 1.0  
-**Phiên bản sản phẩm:** Môi trường phát triển (`dev.app.nuitruc.ai`); cổng không hiển thị số phiên bản  
+**Phiên bản sản phẩm:** Môi trường phát triển (`app.voicebot.nuitruc.ai`); cổng không hiển thị số phiên bản  
 **Cập nhật lần cuối:** 23/11/2026  
 **Đối tượng:** Quản trị viên cơ sở (Tenant Admin) / Nhân viên cơ sở (Tenant User)  
 **Chủ sở hữu tài liệu:** [Nhóm Sản phẩm / Chăm sóc khách hàng]  
@@ -105,7 +105,7 @@ Lĩnh vực chọn khi đăng ký quyết định cách gọi tên trên cổng.
 |---|---|
 | Trình duyệt | Trình duyệt máy tính bản mới. Tài liệu được soạn trên trình duyệt nhân Chromium (Chrome, Edge). |
 | Micro | Cần cho **Gọi thử (WebRTC)** |
-| Mạng | Truy cập Internet tới `https://dev.app.nuitruc.ai` |
+| Mạng | Truy cập Internet tới `https://app.voicebot.nuitruc.ai` |
 | Hệ điều hành, độ phân giải | Chưa công bố cho môi trường phát triển |
 
 ---
@@ -114,7 +114,7 @@ Lĩnh vực chọn khi đăng ký quyết định cách gọi tên trên cổng.
 
 ## 3.1 Truy cập hệ thống
 
-**Địa chỉ hệ thống:** <https://dev.app.nuitruc.ai>
+**Địa chỉ hệ thống:** <https://app.voicebot.nuitruc.ai>
 
 Để đăng nhập:
 
@@ -176,7 +176,7 @@ Sau khi nắm quy trình đăng ký, bạn có thể trải nghiệm một khôn
 
 | Mục | Giá trị |
 |---|---|
-| Địa chỉ | <https://dev.app.nuitruc.ai> |
+| Địa chỉ | <https://app.voicebot.nuitruc.ai> |
 | Email | `vietphap@gmail.com` |
 | Mật khẩu | `xvJWoDD9iG6S` |
 | Cơ sở | **Nha Khoa Việt Pháp** (phòng khám nha khoa), vai trò **Quản trị viên**, gói miễn phí |
